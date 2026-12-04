@@ -35,5 +35,23 @@
             <sys_updated_on>2026-10-21 07:00:05</sys_updated_on>
             <value>Active</value>
         </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>status_filemaker</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Non-active</label>
+            <language>en</language>
+            <name>x_sogs_filemaker_a_filemaker_applications_table</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>rita.ramteke@insight.com</sys_created_by>
+            <sys_created_on>2026-12-01 05:31:16</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>rita.ramteke@insight.com</sys_updated_by>
+            <sys_updated_on>2026-12-01 05:31:16</sys_updated_on>
+            <value>Non-active</value>
+        </sys_choice>
     </sys_choice>
 </record_update>

@@ -17,41 +17,5 @@
             <sys_updated_by>rita.ramteke@insight.com</sys_updated_by>
             <sys_updated_on>2026-11-04 06:28:10</sys_updated_on>
         </sys_choice_set>
-        <sys_choice action="INSERT_OR_UPDATE">
-            <dependent_value/>
-            <element>group_friendly_name</element>
-            <hint/>
-            <inactive>false</inactive>
-            <label>Staff</label>
-            <language>en</language>
-            <name>x_sogs_filemaker_a_filemaker_applications_table</name>
-            <sequence/>
-            <synonyms/>
-            <sys_created_by>rita.ramteke@insight.com</sys_created_by>
-            <sys_created_on>2026-11-04 06:28:10</sys_created_on>
-            <sys_domain>global</sys_domain>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_updated_by>rita.ramteke@insight.com</sys_updated_by>
-            <sys_updated_on>2026-11-04 06:28:10</sys_updated_on>
-            <value>Staff</value>
-        </sys_choice>
-        <sys_choice action="INSERT_OR_UPDATE">
-            <dependent_value/>
-            <element>group_friendly_name</element>
-            <hint/>
-            <inactive>false</inactive>
-            <label>User</label>
-            <language>en</language>
-            <name>x_sogs_filemaker_a_filemaker_applications_table</name>
-            <sequence/>
-            <synonyms/>
-            <sys_created_by>rita.ramteke@insight.com</sys_created_by>
-            <sys_created_on>2026-11-04 06:28:19</sys_created_on>
-            <sys_domain>global</sys_domain>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_updated_by>rita.ramteke@insight.com</sys_updated_by>
-            <sys_updated_on>2026-11-04 06:28:19</sys_updated_on>
-            <value>User</value>
-        </sys_choice>
     </sys_choice>
 </record_update>
