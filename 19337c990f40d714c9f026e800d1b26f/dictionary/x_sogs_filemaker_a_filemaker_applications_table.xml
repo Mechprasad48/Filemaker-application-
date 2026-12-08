@@ -4,7 +4,7 @@
         <element attributes="no_sort=true,slushbucket_ref_no_expand=true" label="Group Name" max_length="1024" name="group_name_1" reference="x_sogs_filemaker_a_filemaker_application_group" reference_qual="javascript:'application_id=' + current.sys_id;" type="glide_list" use_reference_qualifier="advanced"/>
         <element label="Backup Approver" max_length="32" name="backup_approver" reference="sys_user" reference_qual="active=true^EQ" reference_qual_condition="active=true^EQ" type="reference"/>
         <element display="true" label="Application Name" mandatory="true" max_length="40" name="application_name" type="string"/>
-        <element default="javascript:current.getTableName();" label="Class" max_length="80" name="sys_class_name" type="sys_class_name"/>
+        <element default="javascript:current.getTableName();" dynamic_default_value="b5cb83a85f220100a9ad2572f2b4773c" label="Class" max_length="80" name="sys_class_name" type="sys_class_name" use_dynamic_default="true"/>
         <element label="FileMaker Server" mandatory="true" max_length="40" name="filemaker_server" type="string"/>
         <element label="Group Description" mandatory="true" max_length="40" name="group_description" type="string"/>
         <element label="Primary Approver" max_length="32" name="approver_name" reference="sys_user" reference_qual="active=true^EQ" reference_qual_condition="active=true^EQ" type="reference"/>

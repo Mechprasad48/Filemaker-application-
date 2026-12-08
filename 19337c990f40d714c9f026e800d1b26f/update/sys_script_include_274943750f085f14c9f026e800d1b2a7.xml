@@ -1,53 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
     <sys_script_include action="INSERT_OR_UPDATE">
         <access>package_private</access>
-        <active>false</active>
-        <api_name>x_sogs_filemaker_a.FileMakerAjaxUtils</api_name>
+        <active>true</active>
+        <api_name>x_sogs_filemaker_a.FileMakerAccess</api_name>
         <caller_access/>
         <client_callable>true</client_callable>
         <description/>
         <mobile_callable>false</mobile_callable>
-        <name>FileMakerAjaxUtils</name>
+        <name>FileMakerAccess</name>
         <sandbox_callable>false</sandbox_callable>
-        <script><![CDATA[var FileMakerAjaxUtils = Class.create();
-FileMakerAjaxUtils.prototype = Object.extendsObject(AbstractAjaxProcessor, {
+        <script><![CDATA[var FilemakerAccessHelper = Class.create();
+FilemakerAccessHelper.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 
-    getSingleGroup: function() {
-        var appId = this.getParameter('sysparm_app_id');
-        
-        // Target your exact security groups table
-        var grGroup = new GlideRecord('x_sogs_filemaker_a_filemaker_security_groups'); 
-        
-        // Ensure this matches the reference field column name on the security group table
-        grGroup.addQuery('application_id', appId); 
-        grGroup.query();
-        
-        // If exactly one group exists for this application, return its sys_id
-        if (grGroup.getRowCount() == 1) {
-            if (grGroup.next()) {
-                return grGroup.getUniqueValue();
-            }
+    /**
+     * 1. Reference Qualifier: Filters "What access level do you need ?"
+     *    to only show groups linked to the selected application.
+     */
+    getGroupsByApplication: function(applicationSysId) {
+        if (!applicationSysId) {
+            return 'sys_id=NULL';
         }
-        
-        // Return empty string if 0 or multiple groups exist
-        return ''; 
+        // Verify 'application_name' and 'group_friendly_name' match your exact backend column names
+        return 'application_name=' + applicationSysId + '^group_friendly_nameISNOTEMPTY';
     },
 
-    type: 'FileMakerAjaxUtils'
+    /**
+     * 2. GlideAjax Method: Checks if the selected application is "Snapshot San Francisco"
+     *    (or contains "Snapshot") and returns the matching Group record to auto-select.
+     */
+    getAutoSelectGroup: function(appSysId) {
+        //var appSysId = this.getGroupsByApplication;
+	
+        var result = {
+            autoSelect: false,
+            groupSysId: '',
+            groupFriendlyName: ''
+        };
+
+        if (!appSysId) {
+            return JSON.stringify(result);
+        }
+
+        // Check the selected Application record
+        // var appGr = new GlideRecord('x_sogs_filemaker_a_filemaker_applications_table');
+        // if (appGr.get(appSysId)) {
+        //     var appName = (appGr.getValue('application_name') || '').toLowerCase();
+
+        //     // Trigger when "Snapshot" (e.g., "Snapshot San Francisco") is selected
+        //     if (appName.indexOf('snapshot') > -1) {
+                var grpGr = new GlideRecord('x_sogs_filemaker_a_filemaker_application_group');
+                grpGr.addQuery('application_name', appSysId);
+                grpGr.addNotNullQuery('group_friendly_name');
+                grpGr.orderBy('sys_created_on'); // Picks the first matching group; change to orderByDesc if you want the newest
+                grpGr.setLimit(1);
+                grpGr.query();
+
+                if (grpGr.next()) {
+                    result.autoSelect = true;
+                    result.groupSysId = grpGr.getUniqueValue();
+                    result.groupFriendlyName = grpGr.getValue('group_friendly_name');
+                }
+           // }
+       // }
+
+        return JSON.stringify(result);
+    },
+
+    type: 'FilemakerAccessHelper'
 });]]></script>
         <sys_class_name>sys_script_include</sys_class_name>
         <sys_created_by>rita.ramteke@insight.com</sys_created_by>
         <sys_created_on>2026-10-21 10:33:11</sys_created_on>
         <sys_customer_update>false</sys_customer_update>
         <sys_id>274943750f085f14c9f026e800d1b2a7</sys_id>
-        <sys_mod_count>2</sys_mod_count>
-        <sys_name>FileMakerAjaxUtils</sys_name>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>FileMakerAccess</sys_name>
         <sys_package display_value="FileMaker Application" source="x_sogs_filemaker_a">19337c990f40d714c9f026e800d1b26f</sys_package>
         <sys_policy>read</sys_policy>
         <sys_replace_on_upgrade>false</sys_replace_on_upgrade>
         <sys_scope display_value="FileMaker Application">19337c990f40d714c9f026e800d1b26f</sys_scope>
         <sys_update_name>sys_script_include_274943750f085f14c9f026e800d1b2a7</sys_update_name>
         <sys_updated_by>rita.ramteke@insight.com</sys_updated_by>
-        <sys_updated_on>2026-10-21 10:45:15</sys_updated_on>
+        <sys_updated_on>2026-12-08 12:29:13</sys_updated_on>
     </sys_script_include>
 </record_update>
